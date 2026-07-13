@@ -77,6 +77,29 @@ def add_task(args: argparse.Namespace) -> None:
     print(f"Added task for {args.project}")
 
 
+def complete_task(args: argparse.Namespace) -> None:
+    data = load_log(args.log)
+    project = data.get("projects", {}).get(args.project)
+    if not project:
+        print(f"No log found for {args.project}")
+        return
+
+    open_tasks = [task for task in project.get("tasks", []) if not task.get("done")]
+    if not open_tasks:
+        print(f"No open tasks for {args.project}")
+        return
+
+    if args.index < 1 or args.index > len(open_tasks):
+        print(f"Task index must be between 1 and {len(open_tasks)}")
+        return
+
+    task = open_tasks[args.index - 1]
+    task["done"] = True
+    task["completed_at"] = now_iso()
+    save_log(args.log, data)
+    print(f"Completed task for {args.project}: {task['text']}")
+
+
 def add_link(args: argparse.Namespace) -> None:
     data = load_log(args.log)
     project = get_project(data, args.project)
@@ -145,6 +168,16 @@ def build_parser() -> argparse.ArgumentParser:
     task_parser.add_argument("--project", required=True)
     task_parser.add_argument("--text", required=True)
     task_parser.set_defaults(func=add_task)
+
+    done_parser = subparsers.add_parser("done", help="Complete an open task.")
+    done_parser.add_argument("--project", required=True)
+    done_parser.add_argument(
+        "--index",
+        type=int,
+        default=1,
+        help="One-based index of the open task to complete.",
+    )
+    done_parser.set_defaults(func=complete_task)
 
     link_parser = subparsers.add_parser("link", help="Attach a useful URL.")
     link_parser.add_argument("--project", required=True)

@@ -36,6 +36,12 @@ Add a task:
 python night_oss_kit.py task --project "my-oss-project" --text "Add installation docs"
 ```
 
+Complete the first open task:
+
+```powershell
+python night_oss_kit.py done --project "my-oss-project"
+```
+
 Add a link:
 
 ```powershell
@@ -49,6 +55,14 @@ python night_oss_kit.py summary --project "my-oss-project"
 ```
 
 By default, logs are stored in `maintenance-log.json`.
+
+## Testing
+
+Run the test suite with the Python standard library:
+
+```powershell
+python -m unittest discover -s tests
+```
 
 ## Example Output
 

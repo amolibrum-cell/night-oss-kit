@@ -6,9 +6,12 @@ limited focused time keep a visible, public maintenance trail.
 ## Near Term
 
 - Add Markdown export for weekly maintenance notes
-- Add a `done` command for completing tasks
 - Add examples for issue triage and documentation sessions
-- Add tests for the CLI commands
+- Expand test coverage for CLI commands
+
+## Completed
+
+- Add a `done` command for completing open tasks
 
 ## Later
 
